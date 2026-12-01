@@ -6,6 +6,7 @@ export type { CreatePaymentParams } from "./payments.base";
 export type { DeletePaymentParams } from "./payments.base";
 export type { GetPaymentParams } from "./payments.base";
 export type { ListPaymentsParams } from "./payments.base";
+export type { GetPaymentPdfParams } from "./payments.base";
 export type { RevertPaymentParams } from "./payments.base";
 export type { SearchPaymentsParams } from "./payments.base";
 export type { UpdatePaymentParams } from "./payments.base";

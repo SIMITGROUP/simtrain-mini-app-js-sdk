@@ -6,6 +6,7 @@ import type {
   QueryParameter,
   SdkRuntimeTransport,
 } from "../../../transport/transport";
+import type { DocumentPdfResponse } from "../../../generated/dto/DocumentPdfResponse";
 import type { InvoiceCreateRequest } from "../../../generated/dto/InvoiceCreateRequest";
 import type { InvoicePaginatedResponse } from "../../../generated/dto/InvoicePaginatedResponse";
 import type { InvoicePatchRequest } from "../../../generated/dto/InvoicePatchRequest";
@@ -42,6 +43,11 @@ export interface ListInvoicesParams {
   updatedFrom?: string;
   updatedTo?: string;
   withTotal?: boolean;
+}
+
+export interface GetInvoicePdfParams {
+  id: string;
+  format?: "a5" | "a4" | "a5v2" | "a4v2";
 }
 
 export interface RevertInvoiceParams {
@@ -170,6 +176,19 @@ function serializeListInvoicesQuery(
   ];
 }
 
+function serializeGetInvoicePdfQuery(
+  params: GetInvoicePdfParams
+): readonly QueryParameter[] {
+  return [
+    {
+      name: "format",
+      value: params.format,
+      style: "form",
+      explode: true,
+    },
+  ];
+}
+
 export class InvoicesBase {
   constructor(protected readonly transport: SdkRuntimeTransport) {}
 
@@ -276,6 +295,32 @@ export class InvoicesBase {
         method: "GET",
         path: "/v2/invoices",
         query: serializeListInvoicesQuery(params),
+        successStatuses: [200],
+        responseMediaType: "application/json",
+      },
+      options
+    );
+  }
+
+  /**
+   * Get an invoice as a PDF
+   * The same PDF as the web print, in any status (drafts too). format picks the web print layout. data.content is the file, base64 encoded.
+   *
+   * Required scope: v2.invoice.print.
+   *
+   * Rate limit: heavy tier (independent Account and App quotas, 60s window).
+   */
+  async pdf(
+    params: GetInvoicePdfParams,
+    options: RequestOptions = {}
+  ): Promise<DocumentPdfResponse> {
+    return this.transport.request<DocumentPdfResponse>(
+      {
+        operationId: "getInvoicePdf",
+        method: "GET",
+        path: "/v2/invoices/{id}/pdf",
+        pathParameters: { id: params.id },
+        query: serializeGetInvoicePdfQuery(params),
         successStatuses: [200],
         responseMediaType: "application/json",
       },

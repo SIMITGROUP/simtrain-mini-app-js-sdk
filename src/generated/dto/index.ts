@@ -82,6 +82,8 @@ export type { CustomFields } from "./CustomFields";
 export type { CustomFieldsFilter } from "./CustomFieldsFilter";
 export type { DeleteResponse } from "./DeleteResponse";
 export type { DeleteResult } from "./DeleteResult";
+export type { DocumentPdf } from "./DocumentPdf";
+export type { DocumentPdfResponse } from "./DocumentPdfResponse";
 export type { EnrollmentCreateRequest } from "./EnrollmentCreateRequest";
 export type { EnrollmentCreationAcceptedData } from "./EnrollmentCreationAcceptedData";
 export type { EnrollmentCreationQueuedResponse } from "./EnrollmentCreationQueuedResponse";

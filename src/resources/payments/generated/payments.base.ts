@@ -7,6 +7,7 @@ import type {
   SdkRuntimeTransport,
 } from "../../../transport/transport";
 import type { DeleteResponse } from "../../../generated/dto/DeleteResponse";
+import type { DocumentPdfResponse } from "../../../generated/dto/DocumentPdfResponse";
 import type { PaymentCreateRequest } from "../../../generated/dto/PaymentCreateRequest";
 import type { PaymentPaginatedResponse } from "../../../generated/dto/PaymentPaginatedResponse";
 import type { PaymentPatchRequest } from "../../../generated/dto/PaymentPatchRequest";
@@ -51,6 +52,11 @@ export interface ListPaymentsParams {
   updatedFrom?: string;
   updatedTo?: string;
   withTotal?: boolean;
+}
+
+export interface GetPaymentPdfParams {
+  id: string;
+  format?: "a5" | "a4";
 }
 
 export interface RevertPaymentParams {
@@ -203,6 +209,19 @@ function serializeListPaymentsQuery(
   ];
 }
 
+function serializeGetPaymentPdfQuery(
+  params: GetPaymentPdfParams
+): readonly QueryParameter[] {
+  return [
+    {
+      name: "format",
+      value: params.format,
+      style: "form",
+      explode: true,
+    },
+  ];
+}
+
 export class PaymentsBase {
   constructor(protected readonly transport: SdkRuntimeTransport) {}
 
@@ -334,6 +353,32 @@ export class PaymentsBase {
         method: "GET",
         path: "/v2/payments",
         query: serializeListPaymentsQuery(params),
+        successStatuses: [200],
+        responseMediaType: "application/json",
+      },
+      options
+    );
+  }
+
+  /**
+   * Get a payment receipt as a PDF
+   * The same PDF as the web print, in any status (drafts too). format picks the web print layout. data.content is the file, base64 encoded.
+   *
+   * Required scope: v2.payment.print.
+   *
+   * Rate limit: heavy tier (independent Account and App quotas, 60s window).
+   */
+  async pdf(
+    params: GetPaymentPdfParams,
+    options: RequestOptions = {}
+  ): Promise<DocumentPdfResponse> {
+    return this.transport.request<DocumentPdfResponse>(
+      {
+        operationId: "getPaymentPdf",
+        method: "GET",
+        path: "/v2/payments/{id}/pdf",
+        pathParameters: { id: params.id },
+        query: serializeGetPaymentPdfQuery(params),
         successStatuses: [200],
         responseMediaType: "application/json",
       },

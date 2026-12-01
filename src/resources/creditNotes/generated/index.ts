@@ -6,4 +6,5 @@ export type { CreateCreditNoteParams } from "./creditNotes.base";
 export type { DeleteCreditNoteParams } from "./creditNotes.base";
 export type { GetCreditNoteParams } from "./creditNotes.base";
 export type { ListCreditNotesParams } from "./creditNotes.base";
+export type { GetCreditNotePdfParams } from "./creditNotes.base";
 export type { SearchCreditNotesParams } from "./creditNotes.base";

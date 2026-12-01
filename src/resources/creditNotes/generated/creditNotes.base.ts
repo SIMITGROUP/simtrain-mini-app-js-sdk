@@ -11,6 +11,7 @@ import type { CreditNotePaginatedResponse } from "../../../generated/dto/CreditN
 import type { CreditNoteSearchRequest } from "../../../generated/dto/CreditNoteSearchRequest";
 import type { CreditNoteSingleResponse } from "../../../generated/dto/CreditNoteSingleResponse";
 import type { DeleteResponse } from "../../../generated/dto/DeleteResponse";
+import type { DocumentPdfResponse } from "../../../generated/dto/DocumentPdfResponse";
 
 export interface ConfirmCreditNoteParams {
   id: string;
@@ -54,6 +55,11 @@ export interface ListCreditNotesParams {
   updatedFrom?: string;
   updatedTo?: string;
   withTotal?: boolean;
+}
+
+export interface GetCreditNotePdfParams {
+  id: string;
+  format?: "a5" | "a4";
 }
 
 export interface SearchCreditNotesParams {
@@ -181,6 +187,19 @@ function serializeListCreditNotesQuery(
     {
       name: "withTotal",
       value: params.withTotal,
+      style: "form",
+      explode: true,
+    },
+  ];
+}
+
+function serializeGetCreditNotePdfQuery(
+  params: GetCreditNotePdfParams
+): readonly QueryParameter[] {
+  return [
+    {
+      name: "format",
+      value: params.format,
       style: "form",
       explode: true,
     },
@@ -316,6 +335,32 @@ export class CreditNotesBase {
         method: "GET",
         path: "/v2/credit-notes",
         query: serializeListCreditNotesQuery(params),
+        successStatuses: [200],
+        responseMediaType: "application/json",
+      },
+      options
+    );
+  }
+
+  /**
+   * Get a credit note as a PDF
+   * The same PDF as the web print, in any status (drafts too). format picks the web print layout. data.content is the file, base64 encoded.
+   *
+   * Required scope: v2.creditNote.print.
+   *
+   * Rate limit: heavy tier (independent Account and App quotas, 60s window).
+   */
+  async pdf(
+    params: GetCreditNotePdfParams,
+    options: RequestOptions = {}
+  ): Promise<DocumentPdfResponse> {
+    return this.transport.request<DocumentPdfResponse>(
+      {
+        operationId: "getCreditNotePdf",
+        method: "GET",
+        path: "/v2/credit-notes/{id}/pdf",
+        pathParameters: { id: params.id },
+        query: serializeGetCreditNotePdfQuery(params),
         successStatuses: [200],
         responseMediaType: "application/json",
       },

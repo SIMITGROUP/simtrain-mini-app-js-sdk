@@ -50,10 +50,16 @@ describe("locked public contract inventory", () => {
     );
 
     expect(resources).toHaveLength(36);
-    expect(operations).toHaveLength(208);
-    expect(new Set(operations).size).toBe(208);
+    expect(operations).toHaveLength(211);
+    expect(new Set(operations).size).toBe(211);
     expect(operations).toEqual(
-      expect.arrayContaining(["students.list", "me.get"])
+      expect.arrayContaining([
+        "students.list",
+        "me.get",
+        "invoices.pdf",
+        "payments.pdf",
+        "creditNotes.pdf",
+      ])
     );
     expect(formResources).toHaveLength(33);
     expect(formResources).toContain("students");

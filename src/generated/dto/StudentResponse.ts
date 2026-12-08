@@ -17,6 +17,11 @@ export interface StudentResponse {
   gender: "" | "M" | "F";
   id: string;
   /**
+   * The student's photo on the public CDN, built from the id (no token needed). The file exists only after a photo is uploaded, so show a placeholder when it does not load.
+   * @format uri
+   */
+  imageUrl?: string;
+  /**
    * Calendar date YYYY-MM-DD
    * @format date
    */

@@ -2,6 +2,7 @@
 
 import type { RequestOptions } from "../../../transport/request-options";
 import type { SdkRuntimeTransport } from "../../../transport/transport";
+import type { MerchantStatusSingleResponse } from "../../../generated/dto/MerchantStatusSingleResponse";
 import type { OnlinePaymentCreateRequest } from "../../../generated/dto/OnlinePaymentCreateRequest";
 import type { OnlinePaymentCreateSingleResponse } from "../../../generated/dto/OnlinePaymentCreateSingleResponse";
 import type { OnlinePaymentSingleResponse } from "../../../generated/dto/OnlinePaymentSingleResponse";
@@ -61,6 +62,29 @@ export class OnlinePaymentsBase {
         method: "GET",
         path: "/v2/online-payments/{id}",
         pathParameters: { id: params.id },
+        successStatuses: [200],
+        responseMediaType: "application/json",
+      },
+      options
+    );
+  }
+
+  /**
+   * Whether the centre can take online payments
+   * configured is true when the caller's centre has an active payment gateway with complete keys, so POST /v2/online-payments can start a payment. Only this yes/no: never the gateway keys or which gateway.
+   *
+   * Required scope: v2.onlinePayment.merchantStatus.
+   *
+   * Rate limit: light tier (independent Account and App quotas, 60s window).
+   */
+  async merchantStatus(
+    options: RequestOptions = {}
+  ): Promise<MerchantStatusSingleResponse> {
+    return this.transport.request<MerchantStatusSingleResponse>(
+      {
+        operationId: "getOnlinePaymentMerchantStatus",
+        method: "GET",
+        path: "/v2/online-payments/merchant/status",
         successStatuses: [200],
         responseMediaType: "application/json",
       },

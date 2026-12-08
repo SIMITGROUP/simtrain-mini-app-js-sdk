@@ -137,6 +137,8 @@ export type { MeCentreResponse } from "./MeCentreResponse";
 export type { MeCurrentCentreResponse } from "./MeCurrentCentreResponse";
 export type { MeOrganizationConfigResponse } from "./MeOrganizationConfigResponse";
 export type { MeOrganizationResponse } from "./MeOrganizationResponse";
+export type { MerchantStatusResponse } from "./MerchantStatusResponse";
+export type { MerchantStatusSingleResponse } from "./MerchantStatusSingleResponse";
 export type { MeResponse } from "./MeResponse";
 export type { MeSingleResponse } from "./MeSingleResponse";
 export type { OnlinePaymentCheckout } from "./OnlinePaymentCheckout";
